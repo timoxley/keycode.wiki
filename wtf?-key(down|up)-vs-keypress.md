@@ -1,0 +1,23 @@
+# keydown/keyup vs. keypress
+
+## `keydown` and `keyup` events
+`event.keyCode` and `event.which` properties of keydown and keyup events correspond to keyboard codes. This is probably what you are expecting when listening for keyboard events.
+
+## `keypress` event
+`event.keyCode` and `event.which` properties of `keypress` events correspond to ASCII codes, as opposed to keyboard codes. This means non display characters will not be fired on `keypress`, lowercase characters come out wrong and it's just confusing. For this reason, you can not use the `keycode` library with `keypress` events.
+
+### Example: pressing the 'a' key
+
+```js
+
+document.addEventListener('keydown', function(e) {
+  // e.keyCode is 65
+  console.log("Key Down", keycode(e.keyCode)) // => 'a' keycode correctly identifies letter 
+})
+
+document.addEventListener('keypress', function(e) {
+  // e.keyCode is 97 ???
+  console.log("Key Press ", keycode(e.keyCode)) // => 'Numpad 1'. keycode has no idea what its doing, lol.
+})
+
+```
