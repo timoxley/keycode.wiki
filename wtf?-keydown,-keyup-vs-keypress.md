@@ -16,8 +16,8 @@ document.addEventListener('keydown', function(e) {
 })
 
 document.addEventListener('keypress', function(e) {
-  // e.keyCode is 97 ???
-  console.log("Key Press ", keycode(e.keyCode)) // => 'Numpad 1'. keycode has no idea what its doing, lol.
+  // e.keyCode is 97 :/
+  console.log("Key Press ", keycode(e.keyCode)) // => 'Numpad 1'?? But we pressed 'a'! keycode has no idea what its doing, lol.
 })
 
 ```
