@@ -22,3 +22,5 @@ document.addEventListener('keypress', function(e) {
 })
 
 ```
+
+However, if you do need to use "onkeypress", you can convert the keypress event's "keyCode" to the character itself using `String.fromCharCode(97) == "a"`. You can convert back to the "keyCode" using `"a".charCodeAt(0) == 97`.
